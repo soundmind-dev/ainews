@@ -1,0 +1,16 @@
+streamlit
+neo4j
+langchain
+langchain-community
+langchain-ollama
+langchain-neo4j
+google-generativeai
+requests
+beautifulsoup4
+youtube-transcript-api
+apscheduler
+wordcloud
+matplotlib
+streamlit-agraph
+python-dotenv
+pandas

@@ -1,0 +1,9 @@
+{
+    "urls": [
+        "https://www.youtube.com/watch?v=IEjZADsfKKw",
+        "https://news.hada.io/"
+    ],
+    "prompt": "\ub2e4\uc74c \ub274\uc2a4\ub97c \ud575\uc2ec \uc704\uc8fc\ub85c \uc694\uc57d\ud558\uace0 \uc2dc\uc0ac\uc810\uc744 \ub3c4\ucd9c\ud574\uc918: {text}",
+    "model": "gemma4:26b",
+    "schedule": "08:00"
+}

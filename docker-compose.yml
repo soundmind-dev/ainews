@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  ainews-app:
+    build: .
+    container_name: ainews-platform
+    ports:
+      - "8022:8022"
+    env_file:
+      - .env
+    environment:
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-admin123}
+      - NEO4J_URI=${NEO4J_URI:-bolt://host.docker.internal:7687}
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./config:/app/config
+    restart: always

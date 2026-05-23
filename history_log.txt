@@ -1,0 +1,44 @@
+# AI News Platform Development History Log (2026-05-23)
+
+## 1. Initial Review & Deployment
+- Full codebase review performed.
+- Secured Admin password via environment variables.
+- Containerization artifacts (Dockerfile, docker-compose.yml) created.
+- Python 3.12 virtual environment setup and manual background deployment via 'nohup'.
+
+## 2. UI/UX Transformation
+- Main landing page removed; Dashboard promoted to main entry (News Board).
+- Implemented a Minimalist Redesign:
+    - Grayscale theme applied across all charts and UI elements.
+    - All emojis and unnecessary icons removed.
+    - Balanced 50:50 grid layout for charts and news feed.
+- WordCloud Enhancements:
+    - Added Korean font support (Noto Sans CJK KR).
+    - Implemented Hybrid WordCloud (Organic layout + Plotly interactivity).
+    - Fixed "anchor not supported for multiline text" bug via data cleaning.
+    - Reduced size/frame and centered the visualization.
+
+## 3. YouTube & ASR Pipeline Upgrade
+- Initial: Used basic YouTubeTranscriptApi.
+- Advanced: Integrated LangChain YoutubeLoader and yt-dlp.
+- Local AI: Implemented STT pipeline using Whisper (initially) then upgraded to Qwen3-ASR (1.7B/7B).
+- Logic: Transcripts first -> Qwen3-ASR fallback using local RTX 3090 GPU.
+
+## 4. GPU Memory & OOM Optimization
+- Resolved "CUDA Out of Memory" errors on RTX 3090.
+- Implemented "Aggressive Memory Swap":
+    - Unloads Ollama via API (keep_alive: 0) before ASR tasks.
+    - Forces Python GC and torch.cuda.empty_cache().
+    - Loads Qwen3-ASR, performs STT, then immediately unloads to free VRAM.
+
+## 5. Admin Dashboard Enhancements
+- Integrated real-time system monitoring (CPU, RAM, GPU, VRAM) on both Admin and Main pages.
+- Symmetrical layout for 'Manual Crawl' and 'Process Logs'.
+- Auto-refreshing logs (every 2s) limited to 20 lines with auto-scroll.
+- Step-by-step progress tracking for manual crawl sessions.
+
+## 6. Crawler Robustness
+- Enhanced content extraction for sites like 'news.hada.io' using meta descriptions and multiple tag search.
+- Structured LLM Prompts: Fixed format for "1. 요약", "2. 시사점".
+- Minimum content length validation to ensure data quality.
+
